@@ -10,7 +10,7 @@
 
 ## See the difference
 
-Each set compares direct Profile 8.4 import without tone mapping, a CST attempt from BT.2100 HLG to BT.709, and the SDR output from DV Converter. The sets appear in this order: Color Chart, Sky and Leaves, then the previous sample.
+Each set compares direct Profile 8.4 import without tone mapping, a CST attempt from BT.2100 HLG to BT.709, and the SDR output from DV Converter.
 
 <table>
   <tr><th colspan="3" align="center">Color Chart</th></tr>
