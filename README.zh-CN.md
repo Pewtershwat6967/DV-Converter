@@ -10,36 +10,36 @@
 
 ## 先看转换效果
 
-每组三张图依次对比 Profile 8.4 素材直接导入（未做色调映射）、尝试用 CST 将 BT.2100 HLG 转换为 BT.709，以及 DV Converter 输出的 SDR 效果。排列顺序是 Color Chart、Sky and Leaves，最后是 Shinjuku。
+每组三张图依次对比 Profile 8.4 素材直接导入（未做色调映射）、尝试用 CST 将 BT.2100 HLG 转换为 BT.709，以及 DV Converter 输出的 SDR 效果。排列顺序是色卡、天空与树叶，最后是涩谷。
 
 <table>
-  <tr><th colspan="3" align="center">Color Chart</th></tr>
+  <tr><th colspan="3" align="center">色卡</th></tr>
   <tr>
-    <td align="center"><img src="docs/images/color-chart-no-tone-mapping.jpg" alt="Color Chart 杜比视界 Profile 8.4 素材直接导入，未做色调映射" width="300"></td>
-    <td align="center"><img src="docs/images/color-chart-cst.jpg" alt="Color Chart 使用 CST 从 BT.2100 HLG 转换为 BT.709" width="300"></td>
-    <td align="center"><img src="docs/images/color-chart-dv-converter.jpg" alt="Color Chart 使用 DV Converter 转换得到的 SDR 效果" width="300"></td>
+    <td align="center"><img src="docs/images/color-chart-no-tone-mapping.jpg" alt="色卡：杜比视界 Profile 8.4 素材直接导入，未做色调映射" width="300"></td>
+    <td align="center"><img src="docs/images/color-chart-cst.jpg" alt="色卡：使用 CST 从 BT.2100 HLG 转换为 BT.709" width="300"></td>
+    <td align="center"><img src="docs/images/color-chart-dv-converter.jpg" alt="色卡：使用 DV Converter 转换得到的 SDR 效果" width="300"></td>
   </tr>
   <tr>
     <td align="center"><b>直接导入，未做色调映射</b></td>
     <td align="center"><b>CST：BT.2100 HLG → BT.709</b></td>
     <td align="center"><b>DV Converter SDR 输出</b></td>
   </tr>
-  <tr><th colspan="3" align="center">Sky and Leaves</th></tr>
+  <tr><th colspan="3" align="center">天空与树叶</th></tr>
   <tr>
-    <td align="center"><img src="docs/images/sky-and-leaves-no-tone-mapping.jpg" alt="Sky and Leaves 杜比视界 Profile 8.4 素材直接导入，未做色调映射" width="300"></td>
-    <td align="center"><img src="docs/images/sky-and-leaves-cst.jpg" alt="Sky and Leaves 使用 CST 从 BT.2100 HLG 转换为 BT.709" width="300"></td>
-    <td align="center"><img src="docs/images/sky-and-leaves-dv-converter.jpg" alt="Sky and Leaves 使用 DV Converter 转换得到的 SDR 效果" width="300"></td>
+    <td align="center"><img src="docs/images/sky-and-leaves-no-tone-mapping.jpg" alt="天空与树叶：杜比视界 Profile 8.4 素材直接导入，未做色调映射" width="300"></td>
+    <td align="center"><img src="docs/images/sky-and-leaves-cst.jpg" alt="天空与树叶：使用 CST 从 BT.2100 HLG 转换为 BT.709" width="300"></td>
+    <td align="center"><img src="docs/images/sky-and-leaves-dv-converter.jpg" alt="天空与树叶：使用 DV Converter 转换得到的 SDR 效果" width="300"></td>
   </tr>
   <tr>
     <td align="center"><b>直接导入，未做色调映射</b></td>
     <td align="center"><b>CST：BT.2100 HLG → BT.709</b></td>
     <td align="center"><b>DV Converter SDR 输出</b></td>
   </tr>
-  <tr><th colspan="3" align="center">Shinjuku</th></tr>
+  <tr><th colspan="3" align="center">涩谷</th></tr>
   <tr>
-    <td align="center"><img src="docs/images/no-tone-mapping.jpg" alt="Shinjuku 素材直接导入杜比视界 Profile 8.4，未做色调映射" width="300"></td>
-    <td align="center"><img src="docs/images/cst-hlg-to-rec709.jpg" alt="Shinjuku 素材使用 CST 从 BT.2100 HLG 转换为 BT.709" width="300"></td>
-    <td align="center"><img src="docs/images/dv-converter-sdr.jpg" alt="Shinjuku 素材使用 DV Converter 转换得到的 SDR 效果" width="300"></td>
+    <td align="center"><img src="docs/images/no-tone-mapping.jpg" alt="涩谷素材直接导入杜比视界 Profile 8.4，未做色调映射" width="300"></td>
+    <td align="center"><img src="docs/images/cst-hlg-to-rec709.jpg" alt="涩谷素材使用 CST 从 BT.2100 HLG 转换为 BT.709" width="300"></td>
+    <td align="center"><img src="docs/images/dv-converter-sdr.jpg" alt="涩谷素材使用 DV Converter 转换得到的 SDR 效果" width="300"></td>
   </tr>
   <tr>
     <td align="center"><b>直接导入，未做色调映射</b></td>

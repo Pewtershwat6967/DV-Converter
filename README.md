@@ -35,11 +35,11 @@ Each set compares direct Profile 8.4 import without tone mapping, a CST attempt 
     <td align="center"><b>CST: BT.2100 HLG → BT.709</b></td>
     <td align="center"><b>DV Converter SDR output</b></td>
   </tr>
-  <tr><th colspan="3" align="center">Shinjuku</th></tr>
+  <tr><th colspan="3" align="center">Shibuya</th></tr>
   <tr>
-    <td align="center"><img src="docs/images/no-tone-mapping.jpg" alt="Shinjuku footage directly imported as Dolby Vision Profile 8.4, without tone mapping" width="300"></td>
-    <td align="center"><img src="docs/images/cst-hlg-to-rec709.jpg" alt="Shinjuku footage with CST from BT.2100 HLG to BT.709" width="300"></td>
-    <td align="center"><img src="docs/images/dv-converter-sdr.jpg" alt="Shinjuku footage converted to SDR with DV Converter" width="300"></td>
+    <td align="center"><img src="docs/images/no-tone-mapping.jpg" alt="Shibuya footage directly imported as Dolby Vision Profile 8.4, without tone mapping" width="300"></td>
+    <td align="center"><img src="docs/images/cst-hlg-to-rec709.jpg" alt="Shibuya footage with CST from BT.2100 HLG to BT.709" width="300"></td>
+    <td align="center"><img src="docs/images/dv-converter-sdr.jpg" alt="Shibuya footage converted to SDR with DV Converter" width="300"></td>
   </tr>
   <tr>
     <td align="center"><b>Direct import, no tone mapping</b></td>
