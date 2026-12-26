@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="Assets/AppIcon.icon/Assets/DV%20macOS%20app%20icon.svg" alt="DV Converter 标志" width="150">
+  <img src="Assets/dv-converter-icon.png" alt="DV Converter 标志" width="150">
 </p>
 
 <h1 align="center">DV Converter</h1>
