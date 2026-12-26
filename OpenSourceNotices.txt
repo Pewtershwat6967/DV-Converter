@@ -1,0 +1,5 @@
+DV Converter 1.0.0 · Open Source Notices
+
+The DV Converter application source is licensed under GPL-3.0-only; see LICENSE.
+The app bundles no third-party runtime libraries. It uses Apple system frameworks
+provided by macOS, including AVFoundation, VideoToolbox, SwiftUI, and AppKit.

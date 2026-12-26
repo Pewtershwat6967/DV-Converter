@@ -1,0 +1,35 @@
+# DV Converter User Guide
+
+## Convert a queue
+
+1. Drag one or more video files into the queue, or click **添加视频…** (Add Videos).
+2. Select **HDR** or **SDR**.
+3. Select an output format:
+   - **ProRes 422** — MOV
+   - **ProRes 422 LT** — MOV
+   - **MP4 · HEVC 10-bit** — MP4
+4. Click **选择…** (Choose) and select an output folder.
+5. Click **开始转换** (Start Conversion). The progress bar reports the current queue progress.
+
+When the queue finishes, Finder selects the generated files. Files with an existing output name are not replaced; the queue stops at that item.
+
+## Output color
+
+- **HDR** writes BT.2020 color primaries, the SMPTE ST 2084 (PQ) transfer function, and the BT.2020 matrix. Dolby Vision dynamic metadata is not retained.
+- **SDR** writes BT.709 color primaries, transfer function, and matrix.
+
+The source display orientation is retained. Audio is converted to AAC, 48 kHz, stereo.
+
+## Install the release build
+
+Open the DMG and drag `DV Converter.app` to Applications. This build has an ad-hoc signature and is not notarized. If macOS blocks it, use Finder's **Open** command from the app's context menu, or approve it under **System Settings → Privacy & Security**.
+
+## Build from source
+
+Requirements: Apple silicon Mac, macOS 27 or later, and the macOS SDK from Xcode.
+
+```sh
+./scripts/build-app.sh
+```
+
+The app is built at `build/DV Converter.app`.
