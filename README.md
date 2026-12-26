@@ -10,18 +10,41 @@
 
 ## See the difference
 
-These DaVinci Resolve examples show the grading problem and the SDR result from DV Converter.
+Each set compares direct Profile 8.4 import without tone mapping, a CST attempt from BT.2100 HLG to BT.709, and the SDR output from DV Converter. The sets appear in this order: Color Chart, Sky and Leaves, then the previous sample.
 
 <table>
+  <tr><th colspan="3" align="center">Color Chart</th></tr>
   <tr>
-    <td align="center"><img src="docs/images/no-tone-mapping.jpg" alt="Dolby Vision Profile 8.4 footage imported directly into a DaVinci Resolve YRGB project, without tone mapping" width="260"></td>
-    <td align="center"><img src="docs/images/cst-hlg-to-rec709.jpg" alt="A CST attempt to convert BT.2100 HLG to BT.709" width="260"></td>
-    <td align="center"><img src="docs/images/dv-converter-sdr.jpg" alt="The same footage converted to SDR with DV Converter" width="260"></td>
+    <td align="center"><img src="docs/images/color-chart-no-tone-mapping.jpg" alt="Color chart directly imported as Dolby Vision Profile 8.4 footage, without tone mapping" width="300"></td>
+    <td align="center"><img src="docs/images/color-chart-cst.jpg" alt="Color chart with CST from BT.2100 HLG to BT.709" width="300"></td>
+    <td align="center"><img src="docs/images/color-chart-dv-converter.jpg" alt="Color chart converted to SDR with DV Converter" width="300"></td>
   </tr>
   <tr>
-    <td align="center"><b>1 · Direct import, no tone mapping</b></td>
-    <td align="center"><b>2 · CST: BT.2100 HLG → BT.709</b></td>
-    <td align="center"><b>3 · DV Converter SDR output</b></td>
+    <td align="center"><b>Direct import, no tone mapping</b></td>
+    <td align="center"><b>CST: BT.2100 HLG → BT.709</b></td>
+    <td align="center"><b>DV Converter SDR output</b></td>
+  </tr>
+  <tr><th colspan="3" align="center">Sky and Leaves</th></tr>
+  <tr>
+    <td align="center"><img src="docs/images/sky-and-leaves-no-tone-mapping.jpg" alt="Sky and leaves directly imported as Dolby Vision Profile 8.4 footage, without tone mapping" width="300"></td>
+    <td align="center"><img src="docs/images/sky-and-leaves-cst.jpg" alt="Sky and leaves with CST from BT.2100 HLG to BT.709" width="300"></td>
+    <td align="center"><img src="docs/images/sky-and-leaves-dv-converter.jpg" alt="Sky and leaves converted to SDR with DV Converter" width="300"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Direct import, no tone mapping</b></td>
+    <td align="center"><b>CST: BT.2100 HLG → BT.709</b></td>
+    <td align="center"><b>DV Converter SDR output</b></td>
+  </tr>
+  <tr><th colspan="3" align="center">Previous sample</th></tr>
+  <tr>
+    <td align="center"><img src="docs/images/no-tone-mapping.jpg" alt="Previous footage directly imported as Dolby Vision Profile 8.4, without tone mapping" width="300"></td>
+    <td align="center"><img src="docs/images/cst-hlg-to-rec709.jpg" alt="Previous footage with CST from BT.2100 HLG to BT.709" width="300"></td>
+    <td align="center"><img src="docs/images/dv-converter-sdr.jpg" alt="Previous footage converted to SDR with DV Converter" width="300"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Direct import, no tone mapping</b></td>
+    <td align="center"><b>CST: BT.2100 HLG → BT.709</b></td>
+    <td align="center"><b>DV Converter SDR output</b></td>
   </tr>
 </table>
 

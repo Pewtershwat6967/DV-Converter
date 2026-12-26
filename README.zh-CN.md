@@ -10,18 +10,41 @@
 
 ## 先看转换效果
 
-下面展示了在 DaVinci Resolve 中处理同一段素材时的三种效果：直接导入、使用 CST 转换，以及经 DV Converter 输出 SDR。
+每组三张图依次对比 Profile 8.4 素材直接导入（未做色调映射）、尝试用 CST 将 BT.2100 HLG 转换为 BT.709，以及 DV Converter 输出的 SDR 效果。排列顺序是 Color Chart、Sky and Leaves，最后是上次那组素材。
 
 <table>
+  <tr><th colspan="3" align="center">Color Chart</th></tr>
   <tr>
-    <td align="center"><img src="docs/images/no-tone-mapping.jpg" alt="杜比视界 Profile 8.4 素材直接导入 DaVinci Resolve YRGB 项目，未进行色调映射" width="260"></td>
-    <td align="center"><img src="docs/images/cst-hlg-to-rec709.jpg" alt="尝试使用 CST 将 BT.2100 HLG 转换为 BT.709" width="260"></td>
-    <td align="center"><img src="docs/images/dv-converter-sdr.jpg" alt="使用 DV Converter 转换得到的 SDR 效果" width="260"></td>
+    <td align="center"><img src="docs/images/color-chart-no-tone-mapping.jpg" alt="Color Chart 杜比视界 Profile 8.4 素材直接导入，未做色调映射" width="300"></td>
+    <td align="center"><img src="docs/images/color-chart-cst.jpg" alt="Color Chart 使用 CST 从 BT.2100 HLG 转换为 BT.709" width="300"></td>
+    <td align="center"><img src="docs/images/color-chart-dv-converter.jpg" alt="Color Chart 使用 DV Converter 转换得到的 SDR 效果" width="300"></td>
   </tr>
   <tr>
-    <td align="center"><b>图 1 · 直接导入，未做色调映射</b></td>
-    <td align="center"><b>图 2 · CST：BT.2100 HLG → BT.709</b></td>
-    <td align="center"><b>图 3 · DV Converter 的 SDR 输出</b></td>
+    <td align="center"><b>直接导入，未做色调映射</b></td>
+    <td align="center"><b>CST：BT.2100 HLG → BT.709</b></td>
+    <td align="center"><b>DV Converter SDR 输出</b></td>
+  </tr>
+  <tr><th colspan="3" align="center">Sky and Leaves</th></tr>
+  <tr>
+    <td align="center"><img src="docs/images/sky-and-leaves-no-tone-mapping.jpg" alt="Sky and Leaves 杜比视界 Profile 8.4 素材直接导入，未做色调映射" width="300"></td>
+    <td align="center"><img src="docs/images/sky-and-leaves-cst.jpg" alt="Sky and Leaves 使用 CST 从 BT.2100 HLG 转换为 BT.709" width="300"></td>
+    <td align="center"><img src="docs/images/sky-and-leaves-dv-converter.jpg" alt="Sky and Leaves 使用 DV Converter 转换得到的 SDR 效果" width="300"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>直接导入，未做色调映射</b></td>
+    <td align="center"><b>CST：BT.2100 HLG → BT.709</b></td>
+    <td align="center"><b>DV Converter SDR 输出</b></td>
+  </tr>
+  <tr><th colspan="3" align="center">上次那组素材</th></tr>
+  <tr>
+    <td align="center"><img src="docs/images/no-tone-mapping.jpg" alt="上次素材直接导入杜比视界 Profile 8.4，未做色调映射" width="300"></td>
+    <td align="center"><img src="docs/images/cst-hlg-to-rec709.jpg" alt="上次素材使用 CST 从 BT.2100 HLG 转换为 BT.709" width="300"></td>
+    <td align="center"><img src="docs/images/dv-converter-sdr.jpg" alt="上次素材使用 DV Converter 转换得到的 SDR 效果" width="300"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>直接导入，未做色调映射</b></td>
+    <td align="center"><b>CST：BT.2100 HLG → BT.709</b></td>
+    <td align="center"><b>DV Converter SDR 输出</b></td>
   </tr>
 </table>
 
