@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- Add an English UI. The app shows Simplified Chinese when the primary system language is Simplified Chinese; every other system language shows English.
+- Follow the macOS system appearance, including dark mode.
+
 ## 1.0.0
 
 - First public release of the native macOS DV Converter app.

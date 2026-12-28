@@ -18,6 +18,37 @@ import SwiftUI
 import UniformTypeIdentifiers
 import VideoToolbox
 
+/// Chooses the UI language from the user's primary system language.
+/// Only a primary language of Simplified Chinese selects Chinese; every other
+/// primary language (English, Japanese, Traditional Chinese, and so on) uses English.
+private enum AppLanguage {
+    static let usesSimplifiedChinese: Bool = {
+        let preferred = UserDefaults.standard.stringArray(forKey: "AppleLanguages")
+            ?? Locale.preferredLanguages
+        guard let primary = preferred.first else { return false }
+        let normalized = primary.lowercased().replacingOccurrences(of: "_", with: "-")
+        return normalized == "zh-hans" || normalized.hasPrefix("zh-hans-")
+            || normalized == "zh-cn" || normalized.hasPrefix("zh-cn-")
+    }()
+
+    static let strings: [String: String] = {
+        let language = usesSimplifiedChinese ? "zh-Hans" : "en"
+        guard let lproj = Bundle.main.path(forResource: language, ofType: "lproj") else { return [:] }
+        let url = URL(fileURLWithPath: lproj).appendingPathComponent("Localizable.strings")
+        guard let data = try? Data(contentsOf: url),
+              let plist = try? PropertyListSerialization.propertyList(from: data, format: nil),
+              let dictionary = plist as? [String: String]
+        else { return [:] }
+        return dictionary
+    }()
+}
+
+/// Resolves a user-facing string from the selected localization table.
+/// English is the fallback if a key is missing.
+private func localized(_ key: String) -> String {
+    AppLanguage.strings[key] ?? key
+}
+
 enum OutputDynamicRange: String, CaseIterable, Identifiable {
     case hdr = "HDR"
     case sdr = "SDR"
@@ -85,7 +116,7 @@ final class ConverterModel: ObservableObject {
     @Published var dynamicRange: OutputDynamicRange = .hdr
     @Published var outputFormat: OutputFormat = .hevc10
     @Published var isConverting = false
-    @Published var status = "拖入视频添加到队列"
+    @Published var status = localized("Drag videos here to add them to the queue")
     @Published var progress: Double = 0
 
     var canConvert: Bool {
@@ -107,12 +138,12 @@ final class ConverterModel: ObservableObject {
         guard url.isFileURL else { return }
         guard !queuedVideos.contains(where: { $0.standardizedFileURL == url.standardizedFileURL }) else { return }
         queuedVideos.append(url)
-        status = "队列中有 \(queuedVideos.count) 个视频"
+        status = String(format: localized("Videos in queue: %d"), queuedVideos.count)
     }
 
     func chooseInput() {
         let panel = NSOpenPanel()
-        panel.title = "添加视频到队列"
+        panel.title = localized("Add Videos to Queue")
         panel.allowedContentTypes = [.movie, .mpeg4Movie, .quickTimeMovie]
         panel.allowsMultipleSelection = true
         panel.canChooseDirectories = false
@@ -124,7 +155,7 @@ final class ConverterModel: ObservableObject {
     func removeVideo(at index: Int) {
         guard queuedVideos.indices.contains(index), !isConverting else { return }
         queuedVideos.remove(at: index)
-        status = "队列中有 \(queuedVideos.count) 个视频"
+        status = String(format: localized("Videos in queue: %d"), queuedVideos.count)
     }
 
     func moveVideo(from source: Int, to destination: Int) {
@@ -135,13 +166,15 @@ final class ConverterModel: ObservableObject {
 
     func chooseOutputDirectory() {
         let panel = NSOpenPanel()
-        panel.title = "选择输出文件夹"
+        panel.title = localized("Choose Output Folder")
         panel.canChooseFiles = false
         panel.canChooseDirectories = true
         panel.allowsMultipleSelection = false
         if panel.runModal() == .OK, let url = panel.url {
             outputDirectory = url
-            status = queuedVideos.isEmpty ? "输出文件夹已选择" : "准备转换 \(queuedVideos.count) 个视频"
+            status = queuedVideos.isEmpty
+                ? localized("Output folder selected")
+                : String(format: localized("Ready to convert: %d"), queuedVideos.count)
         }
     }
 
@@ -158,18 +191,18 @@ final class ConverterModel: ObservableObject {
         var completed: [URL] = []
         for (index, input) in worklist.enumerated() {
             progress = Double(index) / Double(max(worklist.count, 1))
-            status = "正在转换 \(index + 1)/\(worklist.count)：\(input.lastPathComponent)"
+            status = String(format: localized("Converting %d/%d: %@"), index + 1, worklist.count, input.lastPathComponent)
             let output = outputDirectory.appendingPathComponent("\(input.deletingPathExtension().lastPathComponent)_\(dynamicRange.suffix)_\(outputFormat.suffix).\(outputFormat.fileExtension)")
             guard !FileManager.default.fileExists(atPath: output.path) else {
                 isConverting = false
-                status = "输出文件已存在，队列停在此项：\(output.lastPathComponent)"
+                status = String(format: localized("Output already exists; queue stopped at: %@"), output.lastPathComponent)
                 return
             }
             let result = await runAVFoundation(input: input, output: output, queueIndex: index, total: worklist.count, format: outputFormat, dynamicRange: dynamicRange)
             guard result.success else {
                 try? FileManager.default.removeItem(at: output)
                 isConverting = false
-                status = "队列停在 \(input.lastPathComponent)：\(result.message)"
+                status = String(format: localized("Queue stopped at %@: %@"), input.lastPathComponent, result.message)
                 return
             }
             queuedVideos.removeAll(where: { $0.standardizedFileURL == input.standardizedFileURL })
@@ -177,7 +210,7 @@ final class ConverterModel: ObservableObject {
         }
         progress = 1
         isConverting = false
-        status = "队列转换完成，共生成 \(completed.count) 个视频"
+        status = String(format: localized("Conversion complete: %d"), completed.count)
         if !completed.isEmpty { NSWorkspace.shared.activateFileViewerSelecting(completed) }
     }
 
@@ -309,10 +342,10 @@ final class ConverterModel: ObservableObject {
                 }
             }
             guard result.readerCompleted else { throw reader.error ?? ConverterError.exportFailed }
-            if result.writerCompleted { return (true, "完成") }
+            if result.writerCompleted { return (true, localized("Done")) }
             throw writer.error ?? reader.error ?? ConverterError.exportFailed
         } catch {
-            return (false, "AVFoundation 转换失败：\(error.localizedDescription)")
+            return (false, String(format: localized("AVFoundation conversion failed: %@"), error.localizedDescription))
         }
     }
 
@@ -327,11 +360,11 @@ enum ConverterError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .exporterUnavailable: return "系统无法创建 AVFoundation 导出会话。"
-        case .noVideoTrack: return "文件中没有可转换的视频轨道。"
-        case .readerSetupFailed: return "系统无法读取这个视频。"
-        case .writerSetupFailed: return "系统无法创建输出视频。"
-        case .exportFailed: return "系统导出失败。"
+        case .exporterUnavailable: return localized("The system could not create an AVFoundation export session.")
+        case .noVideoTrack: return localized("The file contains no convertible video track.")
+        case .readerSetupFailed: return localized("The system could not read this video.")
+        case .writerSetupFailed: return localized("The system could not create the output video.")
+        case .exportFailed: return localized("Export failed.")
         }
     }
 }
@@ -344,12 +377,12 @@ struct ContentView: View {
         VStack(alignment: .leading, spacing: 20) {
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
-                    Text("视频队列").font(.headline)
-                    Text("\(model.queuedVideos.count)")
+                    Text(localized("Video Queue")).font(.headline)
+                    Text(verbatim: "\(model.queuedVideos.count)")
                         .font(.caption.weight(.medium))
                         .foregroundStyle(.secondary)
                     Spacer()
-                    Button("添加视频…", action: model.chooseInput)
+                    Button(localized("Add Videos…"), action: model.chooseInput)
                         .disabled(model.isConverting)
                 }
                 RoundedRectangle(cornerRadius: 12)
@@ -362,9 +395,9 @@ struct ContentView: View {
                         Group {
                             if model.queuedVideos.isEmpty {
                                 VStack(spacing: 7) {
-                                    Text("把视频拖到这里")
+                                    Text(localized("Drag videos here"))
                                         .font(.body.weight(.medium))
-                                    Text("拖入多个文件即可建立转换队列")
+                                    Text(localized("Drop multiple files to build a conversion queue"))
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
                                 }
@@ -419,7 +452,7 @@ struct ContentView: View {
             }
 
             VStack(alignment: .leading, spacing: 9) {
-                Text("输出动态范围").font(.headline)
+                Text(localized("Output Dynamic Range")).font(.headline)
                 Picker(selection: $model.dynamicRange) {
                     ForEach(OutputDynamicRange.allCases) { range in Text(range.rawValue).tag(range) }
                 } label: { EmptyView() }
@@ -430,8 +463,8 @@ struct ContentView: View {
             }
 
             VStack(alignment: .leading, spacing: 8) {
-                Text("输出格式").font(.headline)
-                Picker("输出格式", selection: $model.outputFormat) {
+                Text(localized("Output Format")).font(.headline)
+                Picker(localized("Output Format"), selection: $model.outputFormat) {
                     ForEach(OutputFormat.allCases) { format in Text(format.rawValue).tag(format) }
                 }
                 .pickerStyle(.menu)
@@ -439,16 +472,16 @@ struct ContentView: View {
             }
 
             VStack(alignment: .leading, spacing: 8) {
-                Text("输出文件夹").font(.headline)
+                Text(localized("Output Folder")).font(.headline)
                 HStack(spacing: 10) {
                     Image(systemName: "folder")
                         .foregroundStyle(.secondary)
-                    Text(model.outputDirectory?.path ?? "请选择输出文件夹")
+                    Text(model.outputDirectory?.path ?? localized("Choose an output folder"))
                         .foregroundStyle(model.outputDirectory == nil ? .secondary : .primary)
                         .lineLimit(1)
                         .truncationMode(.middle)
                     Spacer(minLength: 0)
-                    Button("选择…", action: model.chooseOutputDirectory)
+                    Button(localized("Choose…"), action: model.chooseOutputDirectory)
                         .disabled(model.isConverting)
                 }
                 .padding(.horizontal, 12)
@@ -463,7 +496,7 @@ struct ContentView: View {
                     HStack {
                         Text(model.status).lineLimit(2).foregroundStyle(.secondary)
                         Spacer()
-                        Text("\(Int(model.progress * 100))%")
+                        Text(verbatim: "\(Int(model.progress * 100))%")
                             .monospacedDigit()
                             .foregroundStyle(.secondary)
                     }
@@ -475,7 +508,7 @@ struct ContentView: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 Button(action: model.convert) {
-                    Label("开始转换", systemImage: "arrow.triangle.2.circlepath")
+                    Label(localized("Start Conversion"), systemImage: "arrow.triangle.2.circlepath")
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 3)
                 }
@@ -494,7 +527,6 @@ struct DolbyPQConverterApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
-                .preferredColorScheme(.light)
         }
         .windowResizability(.contentSize)
     }
