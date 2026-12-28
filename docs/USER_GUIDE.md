@@ -2,16 +2,22 @@
 
 ## Convert a queue
 
-1. Drag one or more video files into the queue, or click **添加视频…** (Add Videos).
+1. Drag one or more video files into the queue, or click **Add Videos…**.
 2. Select **HDR** or **SDR**.
 3. Select an output format:
    - **ProRes 422** — MOV
    - **ProRes 422 LT** — MOV
    - **MP4 · HEVC 10-bit** — MP4
-4. Click **选择…** (Choose) and select an output folder.
-5. Click **开始转换** (Start Conversion). The progress bar reports the current queue progress.
+4. Click **Choose…** and select an output folder.
+5. Click **Start Conversion**. The progress bar reports the current queue progress.
 
 When the queue finishes, Finder selects the generated files. Files with an existing output name are not replaced; the queue stops at that item.
+
+## Interface language and appearance
+
+The interface is displayed in Simplified Chinese only when the primary system language is Simplified Chinese. Every other primary language (including English, Japanese, French, and Traditional Chinese) shows the interface in English.
+
+The app follows the macOS system appearance and switches automatically between light and dark mode.
 
 ## Output color
 

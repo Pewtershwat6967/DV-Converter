@@ -54,11 +54,17 @@ DV Converter is a native macOS queue app that uses Apple's AVFoundation to conve
 
 ## Quick start
 
-1. Add videos by dragging them into the queue, or click **添加视频…** (Add Videos).
+1. Add videos by dragging them into the queue, or click **Add Videos…**.
 2. Choose **HDR** or **SDR**, then choose ProRes 422, ProRes 422 LT, or 10-bit HEVC MP4.
-3. Choose an output folder and click **开始转换** (Start Conversion).
+3. Click **Choose…** and select an output folder, then click **Start Conversion**.
 
 The queue shows conversion progress and opens Finder with completed files. Source display orientation is retained. Audio is exported as AAC. Existing output files are not overwritten.
+
+## Interface language and appearance
+
+The interface is displayed in Simplified Chinese only when the primary system language is Simplified Chinese. Every other primary language (including English, Japanese, French, and Traditional Chinese) shows the interface in English.
+
+DV Converter follows the macOS system appearance and switches automatically between light and dark mode.
 
 ## Requirements
 
