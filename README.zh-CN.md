@@ -69,7 +69,7 @@ DV Converter 是一款 macOS 原生视频队列工具，使用 Apple AVFoundatio
 ## 系统要求
 
 - Apple 芯片 Mac
-- macOS 27 或更新版本
+- macOS 13 或更新版本
 
 ## 从源码构建
 

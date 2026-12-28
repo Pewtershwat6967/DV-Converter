@@ -32,7 +32,7 @@ Open the DMG and drag `DV Converter.app` to Applications. This build has an ad-h
 
 ## Build from source
 
-Requirements: Apple silicon Mac, macOS 27 or later, and the macOS SDK from Xcode.
+Requirements: Apple silicon Mac, macOS 13 or later, and the macOS SDK from Xcode.
 
 ```sh
 ./scripts/build-app.sh

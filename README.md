@@ -69,7 +69,7 @@ DV Converter follows the macOS system appearance and switches automatically betw
 ## Requirements
 
 - Apple silicon Mac
-- macOS 27 or later
+- macOS 13 or later
 
 ## Build from source
 
