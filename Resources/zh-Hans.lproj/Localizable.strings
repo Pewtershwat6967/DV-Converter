@@ -25,3 +25,12 @@
 "The system could not read this video." = "系统无法读取这个视频。";
 "The system could not create the output video." = "系统无法创建输出视频。";
 "Export failed." = "系统导出失败。";
+"HDR Format" = "HDR 格式";
+"Metal is unavailable on this Mac." = "这台 Mac 无法使用 Metal。";
+"Apple Log color conversion failed." = "Apple Log 色彩转换失败。";
+"Stop Conversion" = "停止转换";
+"Stopping…" = "正在停止…";
+"Conversion stopped" = "已停止转换";
+"Reset Queue Status" = "重置转换状态";
+"Clear Queue" = "清空全部";
+"Queue status reset" = "转换状态已重置";

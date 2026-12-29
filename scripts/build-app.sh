@@ -6,7 +6,7 @@ APP_PATH="${1:-$ROOT/build/DV Converter.app}"
 mkdir -p "$APP_PATH/Contents/MacOS" "$APP_PATH/Contents/Resources"
 cp "$ROOT/packaging/Info.plist" "$APP_PATH/Contents/Info.plist"
 xcrun swiftc -parse-as-library -target arm64-apple-macosx13.0 -module-cache-path "$ROOT/build/ModuleCache" -O \
-  -framework SwiftUI -framework AppKit -framework AVFoundation -framework VideoToolbox \
+  -framework SwiftUI -framework AppKit -framework AVFoundation -framework VideoToolbox -framework Metal \
   "$ROOT/Sources/DolbyPQConverter.swift" \
   -o "$APP_PATH/Contents/MacOS/DolbyPQConverter"
 ICON_INFO="$APP_PATH/Contents/Resources/icon-build-info.plist"

@@ -50,15 +50,22 @@ Each set compares direct Profile 8.4 import without tone mapping, a CST attempt 
 
 iPhone has supported Dolby Vision recording since 2020. Many current phones record HDR video as Dolby Vision Profile 8.4, which combines an HLG-compatible base layer with dynamic metadata. Built-in players can usually present these clips correctly, but some editing and color workflows do not interpret the Profile 8.4 metadata as expected. That can make CST and LUT based grading difficult and lead to unintended colors.
 
-DV Converter is a native macOS queue app that uses Apple's AVFoundation to convert Profile 8.4 footage to **BT.2020 / PQ HDR** or **BT.709 SDR** for post-production. The HDR export is labeled with BT.2020 color primaries and the SMPTE ST 2084 transfer function; Dolby Vision dynamic metadata is not carried into the output.
+DV Converter is a native macOS queue app that uses Apple's AVFoundation to convert Profile 8.4 footage to **BT.2020 / PQ HDR**, **Apple Log HDR**, or **BT.709 SDR** for post-production. All outputs use MOV containers: ProRes 422, ProRes 422 LT, or 10-bit HEVC. The BT.2020 PQ export is labeled with BT.2020 color primaries and the SMPTE ST 2084 transfer function. Apple Log output is a 10-bit scene-referred log encoding with BT.2020 primaries and the `com.apple.rec2020.apple-log` tag. Dolby Vision dynamic metadata is not carried into any output.
 
 ## Quick start
 
 1. Add videos by dragging them into the queue, or click **Add Videos…**.
-2. Choose **HDR** or **SDR**, then choose ProRes 422, ProRes 422 LT, or 10-bit HEVC MP4.
-3. Click **Choose…** and select an output folder, then click **Start Conversion**.
+2. Choose **HDR** or **SDR**. When **HDR** is selected, use the menu next to it to choose **BT.2020 PQ** or **Apple Log**.
+3. Choose ProRes 422, ProRes 422 LT, or HEVC 10-bit (all MOV).
+4. Click **Choose…** and select an output folder (the folder panel supports **New Folder**), then click **Start Conversion**.
+
+While converting, the Start button becomes **Stop Conversion**. Stopping deletes the partially written output file and keeps files that already finished.
 
 The queue shows conversion progress and opens Finder with completed files. Source display orientation is retained. Audio is exported as AAC. Existing output files are not overwritten.
+
+## Queue management
+
+Finished items stay in the queue: completed items show a green check, failed items show a red X, the current item shows a spinner, and pending items show a gray circle. Click to select one item, or ⌘-click / Shift-click to select multiple items. Right-click selected items and choose **Reset Conversion Status** to reset their status; right-click an unselected item to reset just that item. Choose **Clear All** to clear the whole queue, or press Backspace to remove selected items. Starting conversion again processes pending and failed items and skips completed ones.
 
 ## Interface language and appearance
 

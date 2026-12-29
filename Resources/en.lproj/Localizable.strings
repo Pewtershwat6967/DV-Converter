@@ -25,3 +25,12 @@
 "The system could not read this video." = "The system could not read this video.";
 "The system could not create the output video." = "The system could not create the output video.";
 "Export failed." = "Export failed.";
+"HDR Format" = "HDR Format";
+"Metal is unavailable on this Mac." = "Metal is unavailable on this Mac.";
+"Apple Log color conversion failed." = "Apple Log color conversion failed.";
+"Stop Conversion" = "Stop Conversion";
+"Stopping…" = "Stopping…";
+"Conversion stopped" = "Conversion stopped";
+"Reset Queue Status" = "Reset Conversion Status";
+"Clear Queue" = "Clear All";
+"Queue status reset" = "Conversion status reset";
